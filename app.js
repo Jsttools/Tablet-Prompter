@@ -565,15 +565,13 @@ function scriptHtml(text) {
 
 function applyFont() {
   scriptEl.style.fontSize = `${state.font}px`;
-  const times = $('cueTimes');
-  if (times) times.style.fontSize = `${state.font}px`;
 }
 
 function markOffset() {
   const cue = scroller.closest('.cue');
   const line = cue && cue.querySelector('.hairline');
   if (!line || !cue) return scroller.clientHeight * 0.32;
-  return line.getBoundingClientRect().top - cue.getBoundingClientRect().top;
+  return line.getBoundingClientRect().top - scroller.getBoundingClientRect().top;
 }
 
 let sectionEls = [];
